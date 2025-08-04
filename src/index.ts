@@ -1,1 +1,22 @@
-console.log("Hello, World!");
+import { crawlSiteAsync } from "./crawl.js";
+import { printReport } from "./report.js";
+
+async function main() {
+  const args = process.argv.slice(2);
+  if (args.length < 1) {
+    console.log("Error: not enough arguments supplied");
+    console.log("Usage: npm run start <url>");
+    process.exit(1);
+  }
+  if (args.length > 1) {
+    console.log("Error: too many arguments supplied");
+    console.log("Usage: npm run start <url>");
+    process.exit(1);
+  }
+  const baseURL = args[0];
+  console.log(`Crawler starting at ${baseURL}`);
+  printReport(baseURL, await crawlSiteAsync(baseURL));
+  process.exit(0);
+}
+
+main();
